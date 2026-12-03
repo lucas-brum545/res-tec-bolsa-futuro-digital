@@ -1,11 +1,12 @@
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from "@mui/material";
 import { useState } from "react";
+import api from '../../services/api'
 
 export default function CadastrarAdmin(props){
     const [mensagem, setMensagem] = useState('')
 
 
-    async function cadastrar(){
+    async function cadastrar(formData){
         let usuario = {
             username: formData.get("username"),
             password: formData.get("password")

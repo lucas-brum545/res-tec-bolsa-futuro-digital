@@ -80,6 +80,12 @@ export default function Vendas(){
             }
             else {
                 await api.post('/vendas', venda);
+                await Promise.all(venda.produtos.map(async produto=>{
+                    let retorno = await api.get(`/produtos/${produto.idProduto}`)
+                    let produtoBanco = retorno.data
+                    produtoBanco.estoque -= produto.quantidade
+                    await api.put(`/produtos/${produto.idProduto}`, produtoBanco)
+                }))
                 setMensagem('Venda cadastrada com sucesso!')
             }
             setExibirDialog(false);
@@ -98,12 +104,6 @@ export default function Vendas(){
         } catch (error) {
             console.error('Erro ao deletar venda:', error);
         }
-    }
-
-    async function editar(venda) {
-        let retorno = await api.get(`/vendas/${venda.id}`);
-        setVendaParaEditar(retorno.data);
-        setExibirDialog(true);
     }
 
     function mudarPagina(novaPagina){

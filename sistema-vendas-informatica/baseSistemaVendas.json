@@ -22,7 +22,7 @@
       "id": "O6mbg9AdmXS",
       "nome": "Monitor Gamer Samsung Odyssey",
       "valor": 2500,
-      "estoque": 5
+      "estoque": 4
     },
     {
       "id": "BZUM9kFdsPJ",
@@ -76,7 +76,7 @@
       "id": "Aqbob5rjukK",
       "nome": "Webcam Intelbras 4K 256",
       "valor": 683.12,
-      "estoque": 40
+      "estoque": 39
     },
     {
       "id": "lDwjY9envvg",
@@ -94,7 +94,7 @@
       "id": "VoQPRRPvnMD",
       "nome": "Cadeira ThunderX3 Ergonômica Plus 137",
       "valor": 2525.07,
-      "estoque": 20
+      "estoque": 19
     },
     {
       "id": "3ioDOsEYsVy",
@@ -1884,35 +1884,30 @@
       "data": "2024-06-27T11:45:00.000Z"
     },
     {
-      "idCliente": "HZ0Q6vkmU1A",
+      "idCliente": "u85BjHDcg2M",
       "produtos": [
         {
-          "idProduto": "7hgOEfaJU0S",
+          "idProduto": "VoQPRRPvnMD",
           "quantidade": 1
         }
       ],
-      "data": "2026-12-03T14:32:13.810Z",
-      "id": "Zv0ctLNfKYM"
+      "data": "2026-12-03T18:08:39.727Z",
+      "id": "kzhukxKhSWM"
     },
     {
-      "id": "xYta8rV74Dc",
-      "idCliente": "9OlUcr6I9Qd",
+      "idCliente": "u85BjHDcg2M",
       "produtos": [
         {
-          "idProduto": "BZUM9kFdsPJ",
+          "idProduto": "Aqbob5rjukK",
+          "quantidade": 1
+        },
+        {
+          "idProduto": "O6mbg9AdmXS",
           "quantidade": 1
         }
       ],
-      "data": "2024-06-27T11:45:00.000Z",
-      "nomeCliente": "João Silva Souza",
-      "compras": [
-        {
-          "nomeProduto": "Webcam Logitech C920",
-          "quantidadeCompra": 1,
-          "valorUnitarioProd": 300
-        }
-      ],
-      "valorTotal": 300
+      "data": "2026-12-03T18:18:28.672Z",
+      "id": "4jYDTbURink"
     }
   ],
   "users": [
@@ -1920,6 +1915,11 @@
       "id": "AolIvMyg_j0",
       "username": "admin",
       "password": "$2b$10$qu5X.d/1AQP9h7SRIHa4i.Zj7xC0GoV2CLlncpdXivuWi8R53dTBS"
+    },
+    {
+      "username": "admin2",
+      "password": "$2b$10$Y3Pc7rm/HIH0YiyjpRzAmeSPurQBYlnKTwv5wjpdgjpjreC2fORJ2",
+      "id": "ubAn9wWnv2g"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

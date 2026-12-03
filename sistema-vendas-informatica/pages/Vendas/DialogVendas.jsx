@@ -75,10 +75,10 @@ export default function DialogVendas(props) {
     }
 
     return (
-        <Dialog open fullWidth maxWidth="sm" sx={{height: '100%'}}>
+        <Dialog open fullWidth maxWidth="sm"  sx={{minHeight:'800px'}}>
             <DialogTitle>Cadastrar Nova Venda</DialogTitle>
             <DialogContent>
-                <Stack spacing={2} sx={{ mt: 2 }}>
+                <Stack spacing={2} sx={{ mt: 2, minHeight:'500px' }}>
                     {/* Seleção de cliente */}
                     <Autocomplete
                         disablePortal
