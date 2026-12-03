@@ -1,12 +1,14 @@
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from '@mui/material'
 import { useState } from 'react'
 import { useNavigate } from 'react-router';
+import CadastrarAdmin from '../CadastrarAdmin/CadastrarAdmin';
 import api from '../../services/api'
 
 export default function Login(){
     const navegador = useNavigate();
     const [mensagem, setMensagem] = useState('');
     const [open, setOpen] = useState(true);
+    const [exibirCadastro, setExibirCadastro] = useState(false)
 
     async function logar(formData){
         let login = {
@@ -26,19 +28,24 @@ export default function Login(){
 
     return (
         <Dialog open={open} fullWidth>
-            <DialogTitle sx={{ display: 'flex', justifyContent: 'center', borderRadius:'15px', padding:'25px' }}>
-                Acesse o sistema
+            {exibirCadastro && <CadastrarAdmin onFechar={()=>setExibirCadastro(false)}/>}
+            <DialogTitle sx={{ display: 'flex', justifyContent: 'center', borderRadius:'20px', fontWeight:'bold', padding:'30px' }}>
+                SISTEMA DE VENDAS DE INFORMÁTICA
             </DialogTitle>
+            
+            <p style={{textAlign:'center'}}>Faça login para continuar</p>
             <form action={logar}>
                 <DialogContent>
                     <Stack spacing={2} sx={{ mt: 3, display:'flex', justifyContent:'center', padding:'15px'}}>
+                        
                         <TextField name='username' label='Usuário' placeholder='Usuário' required />
                         <TextField name='password' label='Senha' type='password' placeholder='Senha' required />
                         {mensagem && <Alert severity='error'>{mensagem}</Alert>}
                     </Stack>
                 </DialogContent>
                 <DialogActions>
-                    <Button type='submit' sx={{fontWeight:'bold'}}>Logar</Button>
+                    <Button type='button' color='primary' sx={{fontWeight:'bold'}} onClick={()=>setExibirCadastro(true)}>Cadastrar</Button>
+                    <Button type='submit' variant='contained' color='success' sx={{fontWeight:'bold'}}>Logar</Button>
                 </DialogActions>
             </form>
         </Dialog>

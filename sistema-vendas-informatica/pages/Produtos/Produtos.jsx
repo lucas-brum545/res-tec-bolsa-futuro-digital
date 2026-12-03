@@ -1,38 +1,54 @@
 import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
-import { Button, Stack } from '@mui/material';
+import SearchIcon from '@mui/icons-material/Search';
+import { Alert, Button, IconButton, InputAdornment, Stack, TextField } from '@mui/material';
 import Tabela from './Tabela';
 import { useEffect, useState } from 'react';
 import api from '../../services/api'
 import DialogProdutos from './DialogProdutos';
+import AddIcon from '@mui/icons-material/Add';
 
 export default function Produtos(){
     const [exibirDialog, setExibirDialog] = useState(false)
+    const [mensagem, setMensagem] = useState('')
     const [produtoParaEditar, setProdutoParaEditar] = useState(null)
     const [produtos, setProdutos] = useState([])
+    const [pesquisa, setPesquisa] = useState('')
+    const [pagina, setPagina] = useState(1)
+    const [totalPaginas, setTotalPaginas] = useState(1)
 
     async function buscarProdutos() {
-        try {
-            let retorno = await api.get('/produtos');
-            let data = retorno.data;
-            setProdutos(data);
+        let params = {
+            _page:pagina,
+            _per_page:10
         }
-        catch (error) {
-            console.error('Erro ao buscar produtos:', error);
+
+        if(pesquisa){
+            params["nome:contains"]=pesquisa
         }
+
+        let retorno = await api.get("/produtos/", {params: params})
+        let paginaEProdutos = retorno.data
+        let produtosBanco = paginaEProdutos.data
+        let paginas = paginaEProdutos.pages
+
+        setTotalPaginas(paginas)
+        setProdutos(produtosBanco)
     }
 
     useEffect(() => {
         buscarProdutos();
-    }, []);
+    }, [pagina, pesquisa]);
 
     async function enviar(produto) {
         try {
             if (produtoParaEditar) {
                 await api.put(`/produtos/${produtoParaEditar.id}`, produto);
                 setProdutoParaEditar(null)
+                setMensagem(`Produto de ID ${produtoParaEditar.id} editado com sucesso!`)
             }
             else {
                 await api.post('/produtos', produto);
+                setMensagem('Produto adicionado com sucesso!')
             }
             setExibirDialog(false);
             setProdutoParaEditar(null);
@@ -41,6 +57,11 @@ export default function Produtos(){
         catch (error) {
             console.error('Erro ao salvar produto:', error);
         }
+    }
+
+    function editar(produto){
+        setProdutoParaEditar(produto);
+        setExibirDialog(true);
     }
 
     async function deletar(produto){
@@ -53,20 +74,54 @@ export default function Produtos(){
         }
     }
 
+    function enviarPesquisa(formData){
+        setPesquisa(formData.get('pesquisa'))
+        setPagina(1)
+    }
+
+    function mudarPagina(novaPagina){
+        setPagina(novaPagina)
+    }
+
     return (
         <>
-        {exibirDialog && (<DialogProdutos produto={produtoParaEditar}
-        onEnviar={enviar}
-        onFechar={()=> setExibirDialog(false)}/>)}
-        <h1><StorefrontRoundedIcon sx={{paddingRight: '7px'}}/>Gerenciamento de produtos</h1>
-        <Stack direction="row" spacing={2} sx={{marginBottom: '10px'}}>
-            <Button variant='contained' color='primary' onClick={()=>setExibirDialog(true)}>Adicionar Novo Produto</Button>
-        </Stack>
-        <Tabela
-            produtos={produtos}
-            onEditar={enviar}
-            onDeletar={deletar}
-        />
+            <form action={enviarPesquisa}>
+                <TextField sx={{ width: '500px' }}
+                    label='Pesquisar produto pelo nome'
+                    name='pesquisa'
+                    id='pesquisa'
+                    variant='outlined'
+                    slotProps={
+                        {
+                            input: {
+                                endAdornment: <InputAdornment position='end'>
+                                    <IconButton type='submit'>
+                                        <SearchIcon></SearchIcon>
+                                    </IconButton>
+                                </InputAdornment>
+                            }
+                        }
+                    }
+                />
+            </form>
+            {exibirDialog && (<DialogProdutos produto={produtoParaEditar}
+                onEnviar={enviar}
+                onFechar={() => { setExibirDialog(false); setProdutoParaEditar(null); }} />)}
+            <h1><StorefrontRoundedIcon sx={{ paddingRight: '7px' }} />Gerenciamento de produtos</h1>
+            <Stack direction="row" spacing={2} sx={{ marginBottom: '10px' }}>
+                <Button color='primary' variant='contained' sx={{ fontWeight: 'bold' }} onClick={() => { setProdutoParaEditar(null); setExibirDialog(true); }}><AddIcon />  Novo Produto</Button>
+            </Stack>
+            <Tabela
+                onMudarPagina={mudarPagina}
+                produtos={produtos}
+                onEditar={editar}
+                onDeletar={deletar}
+                pagina={pagina}
+                totalPaginas={totalPaginas}
+            />
+            {mensagem && <Alert severity='success' variant='filled'>
+                {mensagem}
+            </Alert>}
         </>
     )
 }

@@ -73,9 +73,9 @@ export default function Menu(props){
         {props.usuario && (
     <>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 20px', bgcolor: 'primary.main', color: 'white' }}>
-            <h1 sx={{ display: 'flex', justifyContent: 'center' }}>SISTEMA DE VENDAS</h1>
+            <h1 sx={{ display: 'flex', fontWeight: 'bold', justifyContent: 'center' }}>SISTEMA DE VENDAS - INFORMÁTICA <img style={{ width: '35px', height: '35px' }} src="../assets/icon-title.png" alt="Logo" /></h1>
             <Stack direction='row' spacing={2} sx={{ display: 'flex', alignItems: 'center' }}>
-                <h2>Olá, {props.usuario.username.toUpperCase()}</h2>
+                <h2>Olá, {props.usuario.username.toUpperCase()}!</h2>
                 <p>Selecione uma das opções abaixo para começar.</p>
             </Stack>
             {/* <ButtonGroup variant="contained" aria-label="outlined primary button group"> */}

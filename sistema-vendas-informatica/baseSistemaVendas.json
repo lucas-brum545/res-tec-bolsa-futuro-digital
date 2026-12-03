@@ -1,10 +1,10 @@
 {
   "produtos": [
     {
-      "id": "Dgseo32jZSk",
       "nome": "Notebook Dell XPS 15",
-      "valor": 7800,
-      "estoque": 8
+      "valor": "7801",
+      "estoque": "9",
+      "id": "Dgseo32jZSk"
     },
     {
       "id": "bs9Bb9oAh2p",
@@ -1799,13 +1799,25 @@
       "nome": "Carregador Anker 65W Slim 395",
       "valor": 153.45,
       "estoque": 35
+    },
+    {
+      "nome": "Notebook Lenovo Ideapad 330S",
+      "valor": "2000",
+      "estoque": "3",
+      "id": "h8Wzd8d8rnc"
+    },
+    {
+      "nome": "Fone Lenovo XT53",
+      "valor": "90",
+      "estoque": "10",
+      "id": "rYOyDUun6yg"
     }
   ],
   "clientes": [
     {
-      "id": "9OlUcr6I9Qd",
-      "nome": "João Silva",
-      "cpf": "111.222.333-44"
+      "nome": "João Silva Souza",
+      "cpf": "111.222.333-44",
+      "id": "9OlUcr6I9Qd"
     },
     {
       "id": "8a0HHXRzCbE",
@@ -1816,6 +1828,21 @@
       "id": "5hOKdLp0mnj",
       "nome": "Pedro Alves",
       "cpf": "999.888.777-66"
+    },
+    {
+      "id": "HZ0Q6vkmU1A",
+      "nome": "Maria Souza",
+      "cpf": "555.666.777-88"
+    },
+    {
+      "id": "bFnDsRWf_hc",
+      "nome": "João Silva",
+      "cpf": "111.222.333-44"
+    },
+    {
+      "nome": "Lucas Brum",
+      "cpf": "111333444-90",
+      "id": "u85BjHDcg2M"
     }
   ],
   "vendas": [
@@ -1855,6 +1882,37 @@
         }
       ],
       "data": "2024-06-27T11:45:00.000Z"
+    },
+    {
+      "idCliente": "HZ0Q6vkmU1A",
+      "produtos": [
+        {
+          "idProduto": "7hgOEfaJU0S",
+          "quantidade": 1
+        }
+      ],
+      "data": "2026-12-03T14:32:13.810Z",
+      "id": "Zv0ctLNfKYM"
+    },
+    {
+      "id": "xYta8rV74Dc",
+      "idCliente": "9OlUcr6I9Qd",
+      "produtos": [
+        {
+          "idProduto": "BZUM9kFdsPJ",
+          "quantidade": 1
+        }
+      ],
+      "data": "2024-06-27T11:45:00.000Z",
+      "nomeCliente": "João Silva Souza",
+      "compras": [
+        {
+          "nomeProduto": "Webcam Logitech C920",
+          "quantidadeCompra": 1,
+          "valorUnitarioProd": 300
+        }
+      ],
+      "valorTotal": 300
     }
   ],
   "users": [
